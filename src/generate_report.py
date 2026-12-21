@@ -336,12 +336,54 @@ def plot_edge_benchmarks() -> Path:
     return out
 
 
+def plot_esp32_1s_benchmarks() -> Path | None:
+    csv_path = RESULTS_DIR / "esp32_1s_all_machines.csv"
+    if not csv_path.exists():
+        return None
+    df = pd.read_csv(csv_path)
+    fp32 = df[df["precision_mode"] == "FP32"].set_index("machine").loc[list(MACHINE_IDS)]
+    int8 = df[df["precision_mode"] == "INT8"].set_index("machine").loc[list(MACHINE_IDS)]
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))
+    x = np.arange(len(MACHINE_IDS))
+    w = 0.35
+
+    for ax, col, title, scale in (
+        (axes[0], "roc_auc", "ROC-AUC (FP32 vs INT8)", 1.0),
+        (axes[1], "accuracy", "Accuracy % (FP32 vs INT8)", 100.0),
+        (axes[2], "fpr", "False Positive Rate % (FP32 vs INT8)", 100.0),
+    ):
+        v1 = fp32[col].values * scale
+        v2 = int8[col].values * scale
+        ax.bar(x - w / 2, v1, width=w, label="FP32", color="#4c72b0")
+        ax.bar(x + w / 2, v2, width=w, label="INT8-Folded", color="#55a868")
+        for i, (a, b) in enumerate(zip(v1, v2)):
+            fmt = f"{a:.3f}" if scale == 1.0 else f"{a:.1f}%"
+            fmt2 = f"{b:.3f}" if scale == 1.0 else f"{b:.1f}%"
+            ax.text(i - w / 2, a + (0.02 if scale == 1.0 else 1.5), fmt, ha="center", fontsize=7.5)
+            ax.text(i + w / 2, b + (0.02 if scale == 1.0 else 1.5), fmt2, ha="center", fontsize=7.5)
+        ax.set_xticks(x)
+        ax.set_xticklabels(MACHINE_IDS)
+        ax.set_title(title)
+        ax.set_ylim(0, (1.12 if scale == 1.0 else max(max(v1), max(v2), 10.0) * 1.22))
+        ax.legend(fontsize=8)
+        ax.grid(axis="y", alpha=0.3)
+
+    fig.suptitle("ESP32-S3 TinyESP32CNN (4,874 params, 1.0s Window): FP32 vs INT8", fontsize=14, fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    out = REPORT_DIR / "06_esp32_1s_benchmarks.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     plot_training_curves()
     plot_model_comparison()
     plot_mimii_roc_and_scores()
     plot_edge_benchmarks()
+    plot_esp32_1s_benchmarks()
     print("Generated report graphs:")
     for p in sorted(REPORT_DIR.glob("*.png")):
         print(f"  {p} ({p.stat().st_size / 1024:.1f} KB)")
