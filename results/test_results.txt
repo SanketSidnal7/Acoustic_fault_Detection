@@ -1,0 +1,18 @@
+FINAL TEST RESULTS
+
+Test Accuracy: 26.67%
+Abnormal F1 Score: 0.3998
+
+Confusion Matrix:
+[[ 31 984]
+ [ 25 336]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       0.55      0.03      0.06      1015
+    Abnormal       0.25      0.93      0.40       361
+
+    accuracy                           0.27      1376
+   macro avg       0.40      0.48      0.23      1376
+weighted avg       0.48      0.27      0.15      1376

@@ -1,0 +1,47 @@
+{
+  "arch": "compact_cnn",
+  "source_checkpoint": "models\\lomo\\compact_cnn_holdout_id_06.pth",
+  "input_shape": [
+    1,
+    1,
+    64,
+    313
+  ],
+  "parameters": 7722,
+  "estimated_macs": 2132096,
+  "estimated_mflops": 4.264,
+  "sizes_kb": {
+    "fp32_state_dict_kb": 51.53,
+    "exported_program_fp32_kb": 223.72,
+    "dynamic_int8_state_dict_kb": 52.49
+  },
+  "max_abs_diff": {
+    "exported_program_fp32_vs_eager": 0.0,
+    "dynamic_int8_vs_eager": 0.001843322068452835
+  },
+  "cpu_latency_ms_per_clip": {
+    "eager_fp32": {
+      "mean_ms": 3.6313583327379697,
+      "median_ms": 3.7961499765515327,
+      "p95_ms": 5.180970035144127,
+      "runs": 60
+    },
+    "exported_program_fp32": {
+      "mean_ms": 3.029086667811498,
+      "median_ms": 2.7147000073455274,
+      "p95_ms": 4.688569958670996,
+      "runs": 60
+    },
+    "dynamic_int8_linear": {
+      "mean_ms": 3.308360003090153,
+      "median_ms": 2.778700029011816,
+      "p95_ms": 5.436105027911249,
+      "runs": 60
+    }
+  },
+  "notes": "Exported via torch.export (.pt2) for PyTorch 2.x deployment. Dynamic INT8 quantizes nn.Linear layers only; nn.Conv2d layers remain FP32. Full INT8 conv quantization (static PTQ/QAT) requires calibration data.",
+  "artifacts": {
+    "exported_program_fp32": "C:\\Users\\Sanket\\Acoustic_fault_Detection\\models\\edge\\compact_cnn_fp32.pt2",
+    "dynamic_int8_state_dict": "C:\\Users\\Sanket\\Acoustic_fault_Detection\\models\\edge\\compact_cnn_dynamic_int8_state.pth"
+  }
+}

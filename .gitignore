@@ -1,0 +1,21 @@
+# Python / virtual environments
+acoustic_env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Datasets and large generated feature caches (data/raw is 13.5 GB; .npz caches exceed GitHub's 100 MB file limit)
+data/raw/
+data/processed/features/
+data/processed/features_temporal/
+data/processed/cache/
+*.npz
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
