@@ -71,6 +71,25 @@ class TestPipeline(unittest.TestCase):
         self.assertAlmostEqual(m_inv["roc_auc"], 0.0, places=6)
         self.assertAlmostEqual(m_inv["accuracy"], 0.0, places=6)
 
+    def test_esp32_1s_dsp_and_bn_folding(self) -> None:
+        from src.esp32_dsp import ESP_N_FRAMES, ESP_N_MELS, ESP_WINDOW_SAMPLES, extract_esp32_log_mel
+        from src.train_esp32_1s import TinyESP32CNN, build_folded_int8_model
+
+        audio = np.random.default_rng(7).normal(0.0, 0.05, size=ESP_WINDOW_SAMPLES).astype(np.float32)
+        mel = extract_esp32_log_mel(audio)
+        self.assertEqual(mel.shape, (ESP_N_MELS, ESP_N_FRAMES))
+        self.assertTrue(np.isfinite(mel).all())
+
+        model = TinyESP32CNN().eval()
+        self.assertLess(count_parameters(model), 6000)
+        x = torch.from_numpy(mel).unsqueeze(0).unsqueeze(0)
+        with torch.no_grad():
+            out_fp32 = model(x)
+            _, folded = build_folded_int8_model(model)
+            out_int8 = folded(x)
+        self.assertEqual(out_fp32.shape, (1, 2))
+        self.assertEqual(out_int8.shape, (1, 2))
+
     def test_predict_smoke_if_raw_data_present(self) -> None:
         sample = RAW_FAN_DIR / "id_00" / "normal" / "00000000.wav"
         ckpt = Path("models/mimii_ae/frame_ae_per_machine_id_00.pth")

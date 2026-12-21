@@ -1,0 +1,60 @@
+{
+  "machine": "id_06",
+  "params": 4874,
+  "input_shape": [
+    1,
+    1,
+    32,
+    32
+  ],
+  "best_epoch": 21,
+  "fp32_metrics": {
+    "n_samples": 2484,
+    "n_normal": 1836,
+    "n_abnormal": 648,
+    "roc_auc": 0.9999983189434896,
+    "pauc_10": 0.9999911523341558,
+    "mean_score_normal": 0.0004081370349190431,
+    "mean_score_abnormal": 0.9972014435808416,
+    "threshold": 0.5,
+    "accuracy": 0.998792270531401,
+    "normal_precision": 0.9989112683723462,
+    "normal_recall": 0.9994553376906318,
+    "normal_f1": 0.9991832289681459,
+    "abnormal_precision": 0.9984544049459042,
+    "abnormal_recall": 0.9969135802469136,
+    "abnormal_f1": 0.9976833976833976,
+    "macro_f1": 0.9984333133257718,
+    "tn": 1835,
+    "fp": 1,
+    "fn": 2,
+    "tp": 646
+  },
+  "int8_metrics": {
+    "n_samples": 2484,
+    "n_normal": 1836,
+    "n_abnormal": 648,
+    "roc_auc": 0.9999983189434896,
+    "pauc_10": 0.9999911523341558,
+    "mean_score_normal": 0.0004402574428634416,
+    "mean_score_abnormal": 0.9975087124578379,
+    "threshold": 0.5,
+    "accuracy": 0.998792270531401,
+    "normal_precision": 0.9989112683723462,
+    "normal_recall": 0.9994553376906318,
+    "normal_f1": 0.9991832289681459,
+    "abnormal_precision": 0.9984544049459042,
+    "abnormal_recall": 0.9969135802469136,
+    "abnormal_f1": 0.9976833976833976,
+    "macro_f1": 0.9984333133257718,
+    "tn": 1835,
+    "fp": 1,
+    "fn": 2,
+    "tp": 646
+  },
+  "max_prob_diff_fp32_vs_int8": 0.12140360474586487,
+  "exported_headers": [
+    "C:\\Users\\Sanket\\Acoustic_fault_Detection\\firmware\\acoustic_fault_detector\\mel_config.h",
+    "C:\\Users\\Sanket\\Acoustic_fault_Detection\\firmware\\acoustic_fault_detector\\model_weights.h"
+  ]
+}
